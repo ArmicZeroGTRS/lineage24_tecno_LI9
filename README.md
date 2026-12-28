@@ -20,4 +20,4 @@
 
 ## Device Picture
 
-![pova-5-pro-2](https://github.com/user-attachments/assets/463e7d82-788b-4b8b-8c3d-f39c0c073edb)
+![TECNO POVA 6 Pro 5G](device.jpg)
