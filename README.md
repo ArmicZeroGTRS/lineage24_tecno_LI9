@@ -7,8 +7,8 @@
 | SoC                     | Mediatek Dimensity 6080 (6 nm)                              |
 | CPU                     | Octa-core (2x2.4 GHz Cortex-A76 & 6x2.0 GHz Cortex-A55)     |
 | GPU                     | Mali-G57 MC2                                                |
-| Memory                  | 8GB                                                         |
-| Shipped Android version | 13                                                          |
+| Memory                  | 12GB                                                         |
+| Shipped Android version | 14                                                          |
 | Storage                 | 128/256GB                                                   |
 | MicroSD                 | MicroSDXC                                                   |
 | Battery                 | Non-removable Li-Po 5000 mAh                                |
