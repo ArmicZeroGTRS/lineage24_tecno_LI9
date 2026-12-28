@@ -17,10 +17,19 @@
 /dev/fpsensor                                                              u:object_r:fingerprint_device:s0
 /dev/focaltech_fp                                                       u:object_r:fingerprint_device:s0
 /dev/goodix_fp                                                          u:object_r:fingerprint_device:s0
+/dev/tran_fp                                                            u:object_r:fingerprint_device:s0
+
+# Fingerprint - sysfs HBM & panel nodes
+/sys/kernel/tran_display/lcm_hbm_state                                  u:object_r:vendor_sysfs_fingerprint:s0
+/sys/kernel/tran_display/lcm_dimming_state                              u:object_r:vendor_sysfs_fingerprint:s0
+/sys/kernel/tran_display/lcm_name                                       u:object_r:vendor_sysfs_fingerprint:s0
+/sys/kernel/tran_fp(/.*)?                                               u:object_r:vendor_sysfs_fingerprint:s0
 
 # Fingerprint - data
 /data/vendor/focaltech(/.*)?                                            u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/goodix(/.*)?                                               u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/tran_fp(/.*)?                                              u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/fpdump(/.*)?                                               u:object_r:fingerprint_vendor_data_file:s0
 
 # Fingerprint
 /(system\/vendor|vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service   u:object_r:hal_fingerprint_default_exec:s0

@@ -1,0 +1,71 @@
+# SenseTime Face Unlock HAL (Pass 10)
+binder_call(hal_face_default, cameraserver)
+binder_call(cameraserver, hal_face_default)
+allow hal_face_default cameraserver:fd use;
+allow cameraserver hal_face_default:fd use;
+allow hal_face_default cameraserver_tmpfs:file { read write map getattr };
+allow cameraserver hal_graphics_allocator_default_tmpfs:file { read write map getattr };
+
+get_prop(hal_face_default, camera_config_prop)
+get_prop(hal_face_default, exported_camera_prop)
+get_prop(hal_face_default, vendor_mtk_default_prop)
+
+allow hal_face_default fwk_camera_service:service_manager find;
+allow hal_face_default fwk_camera_hwservice:hwservice_manager find;
+allow hal_face_default fwk_sensor_service:service_manager find;
+allow hal_face_default fwk_stats_hwservice:hwservice_manager find;
+
+allow hal_face_default face_vendor_data_file:dir create_dir_perms;
+allow hal_face_default face_vendor_data_file:file create_file_perms;
+
+allow hal_face_default gpu_device:chr_file rw_file_perms;
+allow hal_face_default gpu_device:dir r_dir_perms;
+allow hal_face_default dri_device:chr_file rw_file_perms;
+allow hal_face_default dmabuf_system_heap_device:chr_file rw_file_perms;
+
+allow hal_face_default self:capability sys_nice;
+allow hal_face_default self:process execmem;
+
+# AIDL IAllocator/default & gralloc mapper + shared memory tmpfs
+binder_call(hal_face_default, hal_graphics_allocator_default)
+binder_call(hal_graphics_allocator_default, hal_face_default)
+allow hal_face_default hal_graphics_allocator_default:fd use;
+allow hal_graphics_allocator_default hal_face_default:fd use;
+allow hal_face_default hal_graphics_allocator_default_tmpfs:dir r_dir_perms;
+allow hal_face_default hal_graphics_allocator_default_tmpfs:file { ioctl read write map getattr };
+allow hal_face_default hal_graphics_allocator_service:service_manager find;
+allow hal_face_default hal_graphics_mapper_hwservice:hwservice_manager find;
+allow hal_face_default same_process_hal_file:dir r_dir_perms;
+allow hal_face_default same_process_hal_file:file rx_file_perms;
+
+# Power, Camera, SurfaceFlinger, SystemApp, TEE, and Binder
+allow hal_face_default hal_power_hwservice:hwservice_manager find;
+binder_call(hal_face_default, hal_power_default)
+binder_call(hal_face_default, mtk_hal_power)
+allow mtk_hal_power hal_face_default:dir r_dir_perms;
+allow mtk_hal_power hal_face_default:file r_file_perms;
+
+binder_call(hal_face_default, mtk_hal_camera)
+allow hal_face_default mtk_hal_camera:fd use;
+
+binder_call(hal_face_default, system_app)
+binder_call(system_app, hal_face_default)
+allow hal_face_default system_app:fd use;
+allow system_app hal_face_default:fd use;
+
+binder_call(hal_face_default, surfaceflinger)
+binder_call(surfaceflinger, hal_face_default)
+allow hal_face_default surfaceflinger:fd use;
+allow surfaceflinger hal_face_default:fd use;
+
+allow hal_face_default mnt_vendor_file:dir search;
+allow hal_face_default proc_ged:file { ioctl read open getattr };
+allow hal_face_default proc_perfmgr:dir r_dir_perms;
+allow hal_face_default proc_perfmgr:file { ioctl read open getattr };
+allow hal_face_default tee_device:chr_file rw_file_perms;
+allow hal_face_default tkcore_admin_device:chr_file rw_file_perms;
+
+vndbinder_use(hal_face_default)
+binder_call(hal_face_default, statsd)
+allow hal_face_default statsd:fd use;
+allow statsd hal_face_default:fd use;

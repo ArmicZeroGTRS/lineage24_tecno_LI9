@@ -60,4 +60,14 @@ allow hal_fingerprint_default ff_data_file:file { ioctl read write create getatt
 allow hal_fingerprint_default ff_service:service_manager { add find };
 allow hal_fingerprint_default ff_hwservice:hwservice_manager { add find };
 
-allow hal_fingerprint_default fingerprint_vendor_data_file:dir { create write add_name setattr };
+allow hal_fingerprint_default fingerprint_vendor_data_file:dir create_dir_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:file create_file_perms;
+
+# Goodix GW9578 UDFPS HBM, backlight & persist calibration (Pass 6)
+allow hal_fingerprint_default mnt_vendor_file:dir r_dir_perms;
+allow hal_fingerprint_default mnt_vendor_file:file rw_file_perms;
+allow hal_fingerprint_default persist_data_file:dir create_dir_perms;
+allow hal_fingerprint_default persist_data_file:file create_file_perms;
+allow hal_fingerprint_default sysfs_leds:dir r_dir_perms;
+allow hal_fingerprint_default sysfs_leds:file rw_file_perms;
+allow hal_fingerprint_default sysfs:file rw_file_perms;

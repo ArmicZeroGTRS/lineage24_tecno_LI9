@@ -32,3 +32,8 @@ allow mtk_hal_camera hal_trancamserver_hwservice:hwservice_manager find;
 set_prop(mtk_hal_camera, vendor_mtk_camera_prop)
 
 allow mtk_hal_camera system_data_file:dir { search };
+
+# SenseTime Face HAL & sensor service access (Pass 10)
+binder_call(mtk_hal_camera, hal_face_default)
+allow mtk_hal_camera hal_face_default:fd use;
+allow mtk_hal_camera fwk_sensor_service:service_manager find;

@@ -46,7 +46,10 @@ on post-fs
     mount functionfs ptp /dev/usb-ffs/ptp rmode=0770,fmode=0660,uid=1024,gid=1024,no_disconnect=1
 
 on boot
-    setprop sys.usb.configfs 1
+    # Use USB Gadget AIDL HAL mode (configfs=2) so init.usb.configfs.rc does not
+    # race with android.hardware.usb.gadget-service.mediatek (libpixelusb) and cause
+    # EINVAL on function0 -> ffs.mtp / ffs.adb.
+    setprop sys.usb.configfs 2
     setprop sys.usb.ffs.aio_compat 0
     setprop sys.usb.controller "musb-hdrc"
     setprop vendor.usb.controller "musb-hdrc"
@@ -106,6 +109,48 @@ on charger
     setprop vendor.usb.acm_enable 0
     setprop sys.usb.config hid
 ### more command at init.usb.configfs.rc ###
+# USB Gadget AIDL HAL mode (sys.usb.configfs=2):
+# Manage adbd lifecycle cleanly without touching configfs symlinks
+# (android.hardware.usb.gadget-service.mediatek exclusively owns function0..N & UDC).
+on property:sys.usb.config=none && property:sys.usb.configfs=2
+    stop adbd
+
+on property:sys.usb.config=adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=ptp,adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=midi,adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=accessory,adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=2
+    start adbd
+
+on property:sys.usb.config=mtp && property:sys.usb.configfs=2
+    stop adbd
+
+on property:sys.usb.config=ptp && property:sys.usb.configfs=2
+    stop adbd
+
+on property:sys.usb.config=rndis && property:sys.usb.configfs=2
+    stop adbd
+
+on property:sys.usb.config=midi && property:sys.usb.configfs=2
+    stop adbd
+
 on property:sys.usb.config=none && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idVendor ${vendor.usb.vid}
     rm /config/usb_gadget/g1/configs/b.1/f4
