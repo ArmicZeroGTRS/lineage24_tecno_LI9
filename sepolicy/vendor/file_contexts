@@ -16,7 +16,7 @@
 # Fingerprint - devices
 /dev/fpsensor                                                              u:object_r:fingerprint_device:s0
 /dev/focaltech_fp                                                       u:object_r:fingerprint_device:s0
-/dev/goodix_fp                                                          u:object_r:fingerprint_device:s0
+# duplicate of sepolicy_vndr: /dev/goodix_fp                                                          u:object_r:fingerprint_device:s0
 /dev/tran_fp                                                            u:object_r:fingerprint_device:s0
 
 # Fingerprint - sysfs HBM & panel nodes
@@ -91,3 +91,9 @@
 
 # power
 /sys/devices/platform/odm/odm:usb_switch/power_supply/usb_switch(/.*)?    u:object_r:sysfs_usb_switch:s0
+/(vendor|system/vendor)/lib(64)?/android\.hardware\.graphics\.common-V5-ndk\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/vendor_prebuilt/android\.hardware\.graphics\.common-V5-ndk\.so u:object_r:same_process_hal_file:s0
+
+# LI9_UPSTREAM_FILE_CONTEXTS
+/(vendor|system/vendor)/bin/hw/android\.hardware\.sensors-service\.multihal\.li9          u:object_r:hal_sensors_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.mediatek\.li9          u:object_r:hal_thermal_default_exec:s0

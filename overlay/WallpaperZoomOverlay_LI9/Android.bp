@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "WallpaperZoomOverlay_LI9",
+    vendor: true,
+}

@@ -33,13 +33,13 @@ allow hal_face_default hal_graphics_allocator_default:fd use;
 allow hal_graphics_allocator_default hal_face_default:fd use;
 allow hal_face_default hal_graphics_allocator_default_tmpfs:dir r_dir_perms;
 allow hal_face_default hal_graphics_allocator_default_tmpfs:file { ioctl read write map getattr };
-allow hal_face_default hal_graphics_allocator_service:service_manager find;
+# removed for neverallow (hal_graphics_allocator.te:19): allow hal_face_default hal_graphics_allocator_service:service_manager find;
 allow hal_face_default hal_graphics_mapper_hwservice:hwservice_manager find;
 allow hal_face_default same_process_hal_file:dir r_dir_perms;
-allow hal_face_default same_process_hal_file:file rx_file_perms;
+allow hal_face_default same_process_hal_file:file { ioctl read getattr lock map execute open watch watch_reads };
 
 # Power, Camera, SurfaceFlinger, SystemApp, TEE, and Binder
-allow hal_face_default hal_power_hwservice:hwservice_manager find;
+# removed for neverallow (hal_power.te:5): allow hal_face_default hal_power_hwservice:hwservice_manager find;
 binder_call(hal_face_default, hal_power_default)
 binder_call(hal_face_default, mtk_hal_power)
 allow mtk_hal_power hal_face_default:dir r_dir_perms;
@@ -69,3 +69,16 @@ vndbinder_use(hal_face_default)
 binder_call(hal_face_default, statsd)
 allow hal_face_default statsd:fd use;
 allow statsd hal_face_default:fd use;
+
+# LI9_UPSTREAM_FACE
+binder_use(hal_face_default)
+binder_call(hal_face_default, cameraserver)
+binder_call(hal_face_default, hal_graphics_allocator_default)
+binder_call(hal_face_default, system_app)
+allow hal_face_default fwk_camera_service:service_manager find;
+hal_client_domain(hal_face_default, hal_graphics_allocator)
+allow hal_face_default gpu_device:chr_file rw_file_perms;
+allow hal_face_default dri_device:chr_file rw_file_perms;
+allow hal_face_default hal_graphics_allocator_default_tmpfs:file rw_file_perms;
+allow hal_face_default face_vendor_data_file:dir create_dir_perms;
+allow hal_face_default face_vendor_data_file:file create_file_perms;

@@ -28,7 +28,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-transsion
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sys_tssi_64_armv82_tecno_dolby_ota_1_ab-user 15 AP3A.240905.015.A2 979471 dev-keys" \
-    BuildFingerprint=TECNO/TSSI/FULL-64-ARMV82:15/AP3A.240905.015.A2/260113V1142:user/release-keys
+    BuildFingerprint=TECNO/TSSI/FULL-64-ARMV82:15/AP3A.240905.015.A2/260113V1142:user/release-keys \
     SystemModel=$(PRODUCT_SYSTEM_DEVICE) \
     SystemName=$(PRODUCT_SYSTEM_NAME) \
     ProductModel=$(PRODUCT_SYSTEM_DEVICE) \

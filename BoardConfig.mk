@@ -9,16 +9,14 @@ KERNEL_PATH := device/tecno/LI9-kernel
 # A/B
 AB_OTA_PARTITIONS += \
     boot \
+    dtbo \
     product \
     system \
-	system_dlkm \
     system_ext \
     vbmeta \
     vbmeta_system \
     vbmeta_vendor \
-    vendor \
-    vendor_boot \
-    vendor_dlkm
+    vendor
 	
 # Architecture
 TARGET_ARCH := arm64
@@ -116,18 +114,16 @@ BOARD_SUPER_PARTITION_SIZE := 9878425600
 BOARD_MTK_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     product \
     system \
-    system_dlkm \
     system_ext \
-    vendor \
-    vendor_dlkm
+    vendor
     
 BOARD_MTK_DYNAMIC_PARTITIONS_SIZE := 9125756928
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
 
 TARGET_COPY_OUT_PRODUCT := product
 TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
@@ -209,3 +205,21 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
 # Inherit the proprietary files
 include vendor/tecno/LI9/BoardConfigVendor.mk
+
+DEVICE_MANIFEST_FILE += \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.audio.service-aidl.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-rkp.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.soundtrigger3.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/face-default.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/fingerprint-default.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/gnss-default.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/vendor.mediatek.hardware.audio.xml
+BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# LI9_VERIFIED_VINTF
+DEVICE_MANIFEST_FILE += \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.trustonic.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/nfc-service-nxp.xml \
+    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/power-mediatek.xml

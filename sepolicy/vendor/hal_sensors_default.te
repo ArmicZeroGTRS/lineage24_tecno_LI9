@@ -73,3 +73,6 @@ allow hal_sensors_default hidraw_device:chr_file rw_file_perms;
 
 allow hal_sensors_default proc_bootconfig:file { read open getattr };
 allow hal_sensors_default proc_cmdline:file { read open getattr };
+# LI9_UPSTREAM_SENSORS
+allow hal_sensors_default gsi_public_metadata_file:dir search;
+allow hal_sensors_default gsi_public_metadata_file:file r_file_perms;

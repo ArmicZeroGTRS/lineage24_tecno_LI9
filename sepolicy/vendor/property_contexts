@@ -47,3 +47,5 @@ vendor.tee.googlekey.status                          u:object_r:vendor_mtk_trust
 # VT
 
 vendor.mtk.omx.core.prop   u:object_r:vendor_mtk_omx_core_prop:s0
+# LI9_UPSTREAM_PROPS
+persist.vendor.tran_nfc_chip_manufacturer  u:object_r:vendor_tran_nfc_chip_prop:s0

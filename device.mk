@@ -61,7 +61,6 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/audio/,$(TARGET_COPY_OUT_VENDOR)/etc)
 
 PRODUCT_COPY_FILES += \
-    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml
@@ -71,7 +70,7 @@ $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_
 # Bluetooth (AIDL HAL provided by extracted vendor blobs)
    
 # Dolby
-$(call inherit-product, vendor/sony/dolby/setup.mk)
+# disabled: vendor/sony/dolby/setup.mk)
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2436
@@ -238,8 +237,6 @@ PRODUCT_COPY_FILES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
-    vendor.mediatek.hardware.mtkpower-service.stub \
     libmtkperf_client_vendor \
     libmtkperf_client
 
@@ -259,8 +256,7 @@ PRODUCT_COPY_FILES += \
 
 # Sensors
 PRODUCT_PACKAGES += \
-    libsensorndkbridge:64 \
-    android.hardware.sensors-service.multihal
+    libsensorndkbridge:64
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
@@ -273,13 +269,13 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client
 
 # Thermal
-PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.mediatek
+# Disabled (missing pixelatoms-cpp.so): android.hardware.thermal-service.mediatek
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
@@ -321,3 +317,36 @@ endif
 
 # Inherit the sign keys
 $(call inherit-product-if-exists, vendor/lineage-priv/keys/keys.mk)
+# LI9 Pass 2-11 hardware patches
+PRODUCT_COPY_FILES +=
+
+# LI9_UPSTREAM_FIXES
+PRODUCT_PACKAGES += \
+    WallpaperZoomOverlay_LI9 \
+    android.hardware.graphics.common-V5-ndk.vendor \
+    android.hardware.sensors-V2-ndk.vendor \
+    android.hardware.camera.common-V2-ndk.vendor \
+    vendor.mediatek.hardware.bluetooth.audio-V1-ndk.vendor \
+    libaudio_aidl_conversion_common_ndk.vendor \
+    libbluetooth_audio_session \
+    libbluetooth_audio_session_aidl.vendor \
+    audio.bluetooth.default \
+    libaecsw \
+    libagc1sw \
+    libagc2sw \
+    libbassboostsw \
+    libbundleaidl \
+    libdownmixaidl \
+    libdynamicsprocessingaidl \
+    libenvreverbsw \
+    libequalizersw \
+    libextensioneffect \
+    libhapticgeneratoraidl \
+    libloudnessenhanceraidl \
+    libnssw \
+    libpreprocessingaidl \
+    libpresetreverbsw \
+    libreverbaidl \
+    libvirtualizersw \
+    libvisualizeraidl \
+    libvolumesw
