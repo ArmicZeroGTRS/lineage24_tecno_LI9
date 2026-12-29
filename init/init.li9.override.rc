@@ -1,0 +1,111 @@
+# LI9 runtime init overrides for USB Gadget HAL and Offline Charger
+
+on boot
+    chown root system /sys/class/udc/${sys.usb.controller}/current_speed
+    chown root system /sys/class/udc/${sys.usb.controller}/soft_connect
+    chmod 444 /sys/class/udc/${sys.usb.controller}/current_speed
+    chmod 220 /sys/class/udc/${sys.usb.controller}/soft_connect
+    chown system system /config/usb_gadget/g1
+    chown system system /config/usb_gadget/g1/UDC
+    chown system system /config/usb_gadget/g1/idVendor
+    chown system system /config/usb_gadget/g1/idProduct
+    chown system system /config/usb_gadget/g1/bDeviceClass
+    chown system system /config/usb_gadget/g1/bDeviceSubClass
+    chown system system /config/usb_gadget/g1/bDeviceProtocol
+    chown system system /config/usb_gadget/g1/os_desc
+    chmod 0770 /config/usb_gadget/g1/os_desc
+    chown system system /config/usb_gadget/g1/os_desc/use
+    chown system system /config/usb_gadget/g1/configs/b.1
+    chown system system /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration
+    chmod 0664 /config/usb_gadget/g1/UDC
+
+service vendor.usb-gadget-hal /vendor/bin/hw/android.hardware.usb.gadget-service.mediatek
+    override
+    interface aidl android.hardware.usb.gadget.IUsbGadget/default
+    class hal
+    user system
+    group system shell mtp
+
+on property:sys.usb.configfs=1
+    start vendor.usb-gadget-hal
+
+on property:sys.usb.configfs=2
+    start vendor.usb-gadget-hal
+
+service vendor.charger /vendor/bin/hw/android.hardware.health-service.example --charger
+    override
+    class charger
+    seclabel u:r:charger_vendor:s0
+    user system
+    group system graphics wakelock input
+    capabilities SYS_BOOT
+    file /dev/kmsg w
+    file /sys/fs/pstore/console-ramoops-0 r
+    file /sys/fs/pstore/console-ramoops r
+    file /proc/last_kmsg r
+
+# MT6833 GKI: mediatek_drm, panel, backlight, and battery modules finish loading
+# asynchronously via insmod_sh (~5.8s). Restart vendor.charger once modules are ready
+# so minui/gr_init can open /dev/dri/card0 and control lcd-backlight cleanly.
+on charger && property:vendor.all.modules.ready=1
+    chown system graphics /dev/dri/card0
+    chmod 0666 /dev/dri/card0
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chmod 0664 /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/devices/platform/mtk_leds/leds/lcd-backlight/brightness
+    chmod 0664 /sys/devices/platform/mtk_leds/leds/lcd-backlight/brightness
+    restart vendor.charger
+
+service vendor.face-default /vendor/bin/hw/android.hardware.biometrics.face-service
+    override
+    interface aidl android.hardware.biometrics.face.IFace/default
+    class hal
+    user system
+    group system
+    task_profiles ProcessCapacityHigh
+    capabilities SYS_NICE
+    rlimit rtprio 10 10
+    seclabel u:r:hal_face_default:s0
+
+service vendor.fingerprint-default /vendor/bin/hw/android.hardware.biometrics.fingerprint-service
+    override
+    interface aidl android.hardware.biometrics.fingerprint.IFingerprint/default
+    class late_start
+    user system
+    group system input
+    seclabel u:r:hal_fingerprint_default:s0
+
+on post-fs-data
+    mkdir /data/vendor/fingerprint/ 0771 system system
+    mkdir /data/vendor/goodix 0770 system system
+    mkdir /data/vendor/goodix/gf_data 0770 system system
+    mkdir /mnt/vendor/persist/fingerprint 0771 system system
+    mkdir /data/vendor/tran_fp 0777 system system
+    mkdir /data/vendor/fpdump 0777 system system
+    restorecon_recursive /data/vendor/goodix
+    restorecon_recursive /data/vendor/tran_fp
+    restorecon_recursive /data/vendor/fpdump
+    chmod 0660 /dev/goodix_fp
+    chown system system /dev/goodix_fp
+    chmod 0660 /dev/tran_fp
+    chown system system /dev/tran_fp
+
+on boot
+    chmod 0666 /sys/kernel/tran_display/lcm_hbm_state
+    chown system system /sys/kernel/tran_display/lcm_hbm_state
+    restorecon /sys/kernel/tran_display/lcm_hbm_state
+    chmod 0666 /sys/devices/platform/mtk_leds/leds/lcd-backlight/brightness
+    chown system system /sys/devices/platform/mtk_leds/leds/lcd-backlight/brightness
+    chmod 0666 /sys/devices/platform/hot-area/special_area
+    chown system system /sys/devices/platform/hot-area/special_area
+    chmod 0666 /proc/fingerprint_status
+    chown system system /proc/fingerprint_status
+
+service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.nxp_v
+    override
+    interface aidl android.hardware.nfc.INfc/default
+    interface aidl vendor.nxp.nxpnfc_aidl.INxpNfc/default
+    class hal
+    user nfc
+    group nfc drmrpc system
+    seclabel u:r:hal_nfc_default:s0

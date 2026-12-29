@@ -349,3 +349,12 @@ PRODUCT_PACKAGES += \
     libvirtualizersw \
     libvisualizeraidl \
     libvolumesw
+
+# LI9 Parity Fixes (USB/Charger RC overrides, Power V5 NDK, Thermal symlinks, Wi-Fi supplicant/assistant)
+PRODUCT_PACKAGES += \
+    init.li9.override.rc \
+    android.hardware.power-V5-ndk.vendor \
+    thermal_symlinks_mediatek \
+    wpa_supplicant \
+    libwpa_client \
+    wlan_assistant

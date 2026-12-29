@@ -127,3 +127,10 @@ prebuilt_etc {
     src: "ueventd.mt6833.rc",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "init.li9.override.rc",
+    src: "init.li9.override.rc",
+    relative_install_path: "init",
+    vendor: true,
+}

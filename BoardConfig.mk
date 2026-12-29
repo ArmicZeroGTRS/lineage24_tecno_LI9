@@ -216,7 +216,6 @@ DEVICE_MANIFEST_FILE += \
     vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.audio.service-aidl.xml \
     vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-rkp.xml \
     vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.soundtrigger3.xml \
-    vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml \
     vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/face-default.xml \
     vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/fingerprint-default.xml \
     vendor/tecno/LI9/proprietary/vendor/etc/vintf/manifest/gnss-default.xml \
