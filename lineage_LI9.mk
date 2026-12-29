@@ -11,7 +11,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/tecno/LI9/device.mk)
 
 # Force ADB to start without host authentication for debugging
-WITH_ADB_INSECURE := true
 
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
@@ -29,7 +28,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-transsion
 LI9_BUILD_TAG := $(if $(wildcard vendor/lineage-priv/keys/keys.mk),release-keys,test-keys)
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="sys_tssi_64_armv82_tecno_dolby_ota_1_ab-user 15 AP3A.240905.015.A2 979471 dev-keys" \
+    BuildDesc="sys_tssi_64_armv82_tecno_dolby_ota_1_ab-user 15 AP3A.240905.015.A2 979471 release-keys" \
     BuildFingerprint=TECNO/TSSI/FULL-64-ARMV82:15/AP3A.240905.015.A2/260113V1142:user/$(LI9_BUILD_TAG) \
     SystemModel=$(PRODUCT_SYSTEM_DEVICE) \
     SystemName=$(PRODUCT_SYSTEM_NAME) \
